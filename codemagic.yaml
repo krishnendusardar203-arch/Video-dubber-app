@@ -1,0 +1,18 @@
+workflows:
+  android-workflow:
+    name: Build Android APK
+    max_build_duration: 15
+    environment:
+      flutter: stable
+    scripts:
+      - name: Setup Android & Get Packages
+        script: |
+          flutter create --platforms=android --project-name=video_dubber_ai .
+          sed -i 's/<application/ <uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"\/>\n    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"\/>\n    <application android:usesCleartextTraffic="true"/' android/app/src/main/AndroidManifest.xml
+          flutter pub get
+      - name: Build APK
+        script: |
+          flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+
